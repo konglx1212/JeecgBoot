@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.demo.xiaochi.mapper.XcSalesMapper">
+
+    <select id="getDaySummary" parameterType="java.util.Date" resultType="java.util.Map">
+        SELECT 
+            SUM(total_amount) AS totalSales,
+            SUM(profit) AS totalProfit,
+            SUM(quantity) AS totalCount
+        FROM xc_sales 
+        WHERE DATE(sale_time) = DATE(#{date})
+    </select>
+    
+    <select id="getBestSellingGoods" parameterType="java.util.Date" resultType="java.lang.String">
+        SELECT 
+            goods_name
+        FROM xc_sales 
+        WHERE DATE(sale_time) = DATE(#{date})
+        GROUP BY goods_id, goods_name
+        ORDER BY SUM(quantity) DESC
+        LIMIT 1
+    </select>
+    
+    <select id="selectByDateRange" resultType="org.jeecg.modules.demo.xiaochi.entity.XcSales">
+        SELECT * FROM xc_sales 
+        WHERE sale_time >= #{startDate} AND sale_time <= #{endDate}
+        ORDER BY sale_time DESC
+    </select>
+</mapper>

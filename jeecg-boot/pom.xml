@@ -29,8 +29,8 @@
 
 	<properties>
 		<jeecgboot.version>3.9.0</jeecgboot.version>
-		<!-- JDK版本支持17、21、24 -->
-		<java.version>17</java.version>
+		<!-- JDK版本支持1.8 -->
+		<java.version>1.8</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
 		<!-- 微服务 -->
