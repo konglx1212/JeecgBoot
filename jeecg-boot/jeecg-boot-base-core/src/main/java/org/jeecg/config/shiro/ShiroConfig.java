@@ -27,7 +27,7 @@ import org.springframework.context.annotation.*;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.core.env.Environment;
 import org.springframework.core.type.filter.AnnotationTypeFilter;
-import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
@@ -50,8 +50,8 @@ import java.util.*;
 @Configuration
 public class ShiroConfig {
 
-    @Resource
-    private LettuceConnectionFactory lettuceConnectionFactory;
+    @Autowired
+    private RedisConnectionFactory redisConnectionFactory;
     @Autowired
     private Environment env;
     @Resource
@@ -327,31 +327,39 @@ public class ShiroConfig {
         }
         
         // redis 单机支持，在集群为空，或者集群无机器时候使用 add by jzyadmin@163.com
-        if (lettuceConnectionFactory.getClusterConfiguration() == null || lettuceConnectionFactory.getClusterConfiguration().getClusterNodes().isEmpty()) {
+        if (redisConnectionFactory instanceof LettuceConnectionFactory) {
+            LettuceConnectionFactory lettuceConnectionFactory = (LettuceConnectionFactory) redisConnectionFactory;
+            if (lettuceConnectionFactory.getClusterConfiguration() == null || lettuceConnectionFactory.getClusterConfiguration().getClusterNodes().isEmpty()) {
+                RedisManager redisManager = new RedisManager();
+                redisManager.setHost(lettuceConnectionFactory.getHostName() + ":" + lettuceConnectionFactory.getPort());
+                redisManager.setDatabase(lettuceConnectionFactory.getDatabase());
+                redisManager.setTimeout(0);
+                if (!StringUtils.isEmpty(lettuceConnectionFactory.getPassword())) {
+                    redisManager.setPassword(lettuceConnectionFactory.getPassword());
+                }
+                manager = redisManager;
+            }else{
+                // redis集群支持，优先使用集群配置
+                RedisClusterManager redisManager = new RedisClusterManager();
+                Set<HostAndPort> portSet = new HashSet<>();
+                lettuceConnectionFactory.getClusterConfiguration().getClusterNodes().forEach(node -> portSet.add(new HostAndPort(node.getHost() , node.getPort())));
+                if (oConvertUtils.isNotEmpty(lettuceConnectionFactory.getPassword())) {
+                    JedisCluster jedisCluster = new JedisCluster(portSet, 2000, 2000, 5,
+                        lettuceConnectionFactory.getPassword(), new GenericObjectPoolConfig());
+                    redisManager.setPassword(lettuceConnectionFactory.getPassword());
+                    redisManager.setJedisCluster(jedisCluster);
+                } else {
+                    JedisCluster jedisCluster = new JedisCluster(portSet);
+                    redisManager.setJedisCluster(jedisCluster);
+                }
+                manager = redisManager;
+            }
+        } else {
+            // 如果不是LettuceConnectionFactory，创建默认的RedisManager
             RedisManager redisManager = new RedisManager();
-            redisManager.setHost(lettuceConnectionFactory.getHostName() + ":" + lettuceConnectionFactory.getPort());
-            //(lettuceConnectionFactory.getPort());
-            redisManager.setDatabase(lettuceConnectionFactory.getDatabase());
+            redisManager.setHost("localhost:6379");
+            redisManager.setDatabase(0);
             redisManager.setTimeout(0);
-            if (!StringUtils.isEmpty(lettuceConnectionFactory.getPassword())) {
-                redisManager.setPassword(lettuceConnectionFactory.getPassword());
-            }
-            manager = redisManager;
-        }else{
-            // redis集群支持，优先使用集群配置
-            RedisClusterManager redisManager = new RedisClusterManager();
-            Set<HostAndPort> portSet = new HashSet<>();
-            lettuceConnectionFactory.getClusterConfiguration().getClusterNodes().forEach(node -> portSet.add(new HostAndPort(node.getHost() , node.getPort())));
-            //update-begin--Author:scott Date:20210531 for：修改集群模式下未设置redis密码的bug issues/I3QNIC
-            if (oConvertUtils.isNotEmpty(lettuceConnectionFactory.getPassword())) {
-                JedisCluster jedisCluster = new JedisCluster(portSet, 2000, 2000, 5,
-                    lettuceConnectionFactory.getPassword(), new GenericObjectPoolConfig());
-                redisManager.setPassword(lettuceConnectionFactory.getPassword());
-                redisManager.setJedisCluster(jedisCluster);
-            } else {
-                JedisCluster jedisCluster = new JedisCluster(portSet);
-                redisManager.setJedisCluster(jedisCluster);
-            }
             manager = redisManager;
         }
         return manager;

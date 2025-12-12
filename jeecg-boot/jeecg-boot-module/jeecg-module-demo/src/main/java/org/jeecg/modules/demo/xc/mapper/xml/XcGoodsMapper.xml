@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.demo.xc.mapper.XcGoodsMapper">
+	
+	<sql id="xcGoodsColumns">
+		a.id,
+		a.goods_name,
+		a.price,
+		a.cost_price,
+		a.unit,
+		a.category,
+		a.category_id,
+		a.status,
+		a.create_by,
+		a.create_time,
+		a.update_by,
+		a.update_time,
+		a.sys_org_code
+	</sql>
+	
+	<sql id="xcGoodsJoins">
+	</sql>
+	
+	<select id="selectActiveGoods" resultType="org.jeecg.modules.demo.xc.entity.XcGoods">
+		SELECT 
+			<include refid="xcGoodsColumns"/>
+		FROM xc_goods a
+		WHERE a.status = 1
+		ORDER BY a.goods_name ASC
+	</select>
+	
+</mapper>

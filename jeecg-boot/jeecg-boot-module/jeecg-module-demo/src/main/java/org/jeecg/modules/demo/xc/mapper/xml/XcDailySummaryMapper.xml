@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.demo.xc.mapper.XcDailySummaryMapper">
+	
+	<sql id="xcDailySummaryColumns">
+		a.id,
+		a.summary_date,
+		a.total_sales,
+		a.total_cost,
+		a.total_profit,
+		a.transaction_count,
+		a.total_quantity,
+		a.cash_amount,
+		a.wechat_amount,
+		a.alipay_amount,
+		a.hot_products,
+		a.remark,
+		a.create_by,
+		a.create_time,
+		a.update_by,
+		a.update_time,
+		a.sys_org_code
+	</sql>
+	
+	<sql id="xcDailySummaryJoins">
+	</sql>
+	
+	<select id="selectBySummaryDate" resultType="org.jeecg.modules.demo.xc.entity.XcDailySummary">
+		SELECT 
+			<include refid="xcDailySummaryColumns"/>
+		FROM xc_daily_summary a
+		WHERE DATE(a.summary_date) = #{summaryDate}
+	</select>
+	
+	<select id="selectByDateRange" resultType="org.jeecg.modules.demo.xc.entity.XcDailySummary">
+		SELECT 
+			<include refid="xcDailySummaryColumns"/>
+		FROM xc_daily_summary a
+		WHERE DATE(a.summary_date) BETWEEN #{startDate} AND #{endDate}
+		ORDER BY a.summary_date DESC
+	</select>
+	
+</mapper>

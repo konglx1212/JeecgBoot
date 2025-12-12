@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.demo.xc.mapper.XcSalesMapper">
+	
+	<sql id="xcSalesColumns">
+		a.id,
+		a.goods_id,
+		a.goods_name,
+		a.price,
+		a.cost_price,
+		a.quantity,
+		a.total_amount,
+		a.total_cost,
+		a.profit,
+		a.payment_method,
+		a.sale_date,
+		a.sale_time,
+		a.remark,
+		a.create_by,
+		a.create_time,
+		a.update_by,
+		a.update_time,
+		a.sys_org_code
+	</sql>
+	
+	<sql id="xcSalesJoins">
+	</sql>
+	
+	<select id="selectBySaleDate" resultType="org.jeecg.modules.demo.xc.entity.XcSales">
+		SELECT 
+			<include refid="xcSalesColumns"/>
+		FROM xc_sales a
+		WHERE DATE(a.sale_date) = #{saleDate}
+		ORDER BY a.sale_time DESC
+	</select>
+	
+	<select id="selectByDateRange" resultType="org.jeecg.modules.demo.xc.entity.XcSales">
+		SELECT 
+			<include refid="xcSalesColumns"/>
+		FROM xc_sales a
+		WHERE DATE(a.sale_date) BETWEEN #{startDate} AND #{endDate}
+		ORDER BY a.sale_time DESC
+	</select>
+	
+</mapper>

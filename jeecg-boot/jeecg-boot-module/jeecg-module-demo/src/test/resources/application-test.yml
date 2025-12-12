@@ -1,0 +1,58 @@
+# 测试环境配置文件
+spring:
+  autoconfigure:
+    exclude:
+      - com.baomidou.dynamic.datasource.spring.boot.autoconfigure.DynamicDataSourceAutoConfiguration
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  main:
+    allow-bean-definition-overriding: true
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 5000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+    
+  flyway:
+    enabled: false
+    
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: del_flag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      
+# 日志配置
+logging:
+  level:
+    org.jeecg: DEBUG
+    org.springframework.web: DEBUG
+    
+# 文件上传配置
+jeecg:
+  path:
+    upload: /tmp/jeecg/upload
+  
+# 关闭Redis
+spring.redis.enabled: false
+spring.redis.host: 127.0.0.1
+spring.redis.port: 6380  # 使用不存在的端口
+spring.redis.timeout: 1  # 极短超时时间
+
+# 关闭定时任务
+jeecg.scheduling.enabled: false
