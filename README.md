@@ -1,6 +1,170 @@
 
-JeecgBoot AI低代码平台
-===============
+# 小超超市管理系统
+
+基于JeecgBoot框架开发的超市管理系统，包含商品管理、销售记录、日报汇总等功能模块。
+
+## 功能特性
+
+### 1. 商品管理
+- 商品信息管理（增删改查）
+- 商品分类管理
+- 商品状态管理（启用/禁用）
+- 商品单价、成本价设置
+- Excel导入导出功能
+
+### 2. 销售记录
+- 销售记录管理
+- 支持多种支付方式（现金、微信、支付宝）
+- 自动计算销售金额和利润
+- 移动端优化界面
+- 快速销售功能
+
+### 3. 日报汇总
+- 自动生成日报汇总
+- 统计每日销售额、成本、利润
+- 按支付方式统计收入
+- 热销商品统计
+- 支持日期范围查询
+
+## 技术架构
+
+### 后端技术
+- 框架：Spring Boot 2.x + MyBatis Plus
+- 权限管理：Shiro
+- 数据库：MySQL 8.0
+- 代码生成：JeecgBoot代码生成器
+
+### 前端技术
+- 框架：Vue 3.x + Ant Design Vue
+- 状态管理：Pinia
+- 路由：Vue Router 4.x
+- 构建工具：Vite
+
+## 快速开始
+
+### 1. 数据库初始化
+```sql
+-- 执行数据库表结构创建脚本
+source /Users/fengxinyu/konglingxue/trae2/JeecgBoot/jeecg-boot/db/tables.sql
+
+-- 执行菜单权限配置脚本
+source /Users/fengxinyu/konglingxue/trae2/JeecgBoot/jeecg-boot/db/menu_permission_config.sql
+```
+
+### 2. 后端启动
+```bash
+# 进入后端项目目录
+cd /Users/fengxinyu/konglingxue/trae2/JeecgBoot/jeecg-boot/jeecg-boot-module/jeecg-module-demo
+
+# 编译项目
+mvn clean install
+
+# 启动应用
+mvn spring-boot:run
+```
+
+### 3. 前端启动
+```bash
+# 进入前端项目目录
+cd /Users/fengxinyu/konglingxue/trae2/JeecgBoot/jeecgboot-vue3
+
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+## 模块结构
+
+```
+jeecg-boot-module/jeecg-module-demo/src/main/java/org/jeecg/modules/demo/xc/
+├── controller/          # 控制器层
+│   ├── XcGoodsController.java
+│   ├── XcSalesController.java
+│   └── XcDailySummaryController.java
+├── entity/              # 实体类
+│   ├── XcGoods.java
+│   ├── XcSales.java
+│   └── XcDailySummary.java
+├── mapper/              # 数据访问层
+│   ├── XcGoodsMapper.java
+│   ├── XcSalesMapper.java
+│   └── XcDailySummaryMapper.java
+├── mapper/xml/          # MyBatis XML映射文件
+│   ├── XcGoodsMapper.xml
+│   ├── XcSalesMapper.xml
+│   └── XcDailySummaryMapper.xml
+└── service/             # 服务层
+    ├── impl/            # 服务实现类
+    │   ├── XcGoodsServiceImpl.java
+    │   ├── XcSalesServiceImpl.java
+    │   └── XcDailySummaryServiceImpl.java
+    ├── IXcGoodsService.java
+    ├── IXcSalesService.java
+    └── IXcDailySummaryService.java
+
+```
+
+```
+jeecgboot-vue3/src/views/demo/xc/
+├── goods/               # 商品管理页面
+│   ├── index.vue
+│   └── modules/
+│       └── XcGoodsModal.vue
+├── sales/               # 销售记录页面
+│   ├── index.vue
+│   └── modules/
+│       ├── XcSalesModal.vue
+│       └── XcQuickSaleModal.vue
+└── dailySummary/        # 日报汇总页面
+    ├── index.vue
+    └── modules/
+        ├── XcDailySummaryModal.vue
+        └── XcDailySummarySearchForm.vue
+```
+
+## 使用说明
+
+### 商品管理
+1. 进入"小超超市管理" -> "商品管理"
+2. 点击"新增"按钮添加商品信息
+3. 设置商品名称、分类、单价、成本价等信息
+4. 支持Excel批量导入商品数据
+
+### 销售记录
+1. 进入"小超超市管理" -> "销售记录"
+2. 点击"新增"或"快速销售"按钮创建销售记录
+3. 选择商品、输入数量、选择支付方式
+4. 系统自动计算销售金额和利润
+
+### 日报汇总
+1. 进入"小超超市管理" -> "日报汇总"
+2. 点击"生成日报"按钮生成指定日期的汇总数据
+3. 查看每日销售额、成本、利润等统计信息
+4. 支持按日期范围查询历史汇总数据
+
+## 权限配置
+
+系统已配置完整的权限体系，包括：
+- 商品管理权限（查看、新增、编辑、删除、导入、导出）
+- 销售记录权限（查看、新增、编辑、删除、导入、导出）
+- 日报汇总权限（查看、新增、编辑、删除、导入、导出、生成日报）
+
+## 注意事项
+
+1. 确保数据库连接配置正确
+2. 检查Redis服务是否正常运行
+3. 前端开发环境需要Node.js 14+
+4. 移动端页面建议在手机或浏览器移动端模式下使用
+
+## 联系支持
+
+如有问题，请联系系统管理员或查看JeecgBoot官方文档。
+
+---
+
+# JeecgBoot 企业级低代码平台
 
 当前最新版本： 3.9.0（发布日期：2025-12-01） 
 

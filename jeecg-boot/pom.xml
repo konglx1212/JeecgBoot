@@ -106,7 +106,7 @@
             <snapshots>
 				<enabled>false</enabled>
 			</snapshots>
-		</repository>
+        </repository>
 		<repository>
 			<id>jeecg-snapshots</id>
 			<name>jeecg-snapshots Repository</name>
@@ -118,7 +118,25 @@
 				<enabled>true</enabled>
 			</snapshots>
 		</repository>
+		<repository>
+			<id>maven-central</id>
+			<name>Maven Central</name>
+			<url>https://repo.maven.apache.org/maven2</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
 	</repositories>
+	<pluginRepositories>
+		<pluginRepository>
+			<id>aliyun-plugin</id>
+			<name>aliyun Plugin Repository</name>
+			<url>https://maven.aliyun.com/repository/public</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</pluginRepository>
+	</pluginRepositories>
 
 	<dependencies>
 		<dependency>
